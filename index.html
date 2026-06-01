@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Painel de monitoramento de voos do aeroporto em tempo real"
+    />
+    <meta name="theme-color" content="#2c3e50" />
+    <title>Painel de Voos Internacionais - Aeroporto</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="painel-container">
+      <header>
+        <h1>Aeroporto internacional de Vida de Rei</h1>
+        <p class="subtitle">Painel de Monitoramento de Voos Internacionais em Tempo Real</p>
+        <div class="botoes-switch">
+          <button id="btn-partidas" class="btn-toggle ativo">Partidas</button>
+          <button id="btn-chegadas" class="btn-toggle">Chegadas</button>
+        </div>
+      </header>
+
+      <section id="secao-partidas" class="flights-section ativo" aria-label="Lista de voos de partida">
+        <table
+          id="tabela-partidas"
+          role="grid"
+          aria-label="Tabela de voos de partida"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Hora</th>
+              <th scope="col">Destino</th>
+              <th scope="col">Voo</th>
+              <th scope="col">Companhia</th>
+              <th scope="col">Portão</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- As linhas serão inseridas aqui via JavaScript -->
+          </tbody>
+        </table>
+      </section>
+
+      <section id="secao-chegadas" class="flights-section" aria-label="Lista de voos de chegada">
+        <table
+          id="tabela-chegadas"
+          role="grid"
+          aria-label="Tabela de voos de chegada"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Hora</th>
+              <th scope="col">Origem</th>
+              <th scope="col">Voo</th>
+              <th scope="col">Companhia</th>
+              <th scope="col">Portão</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- As linhas serão inseridas aqui via JavaScript -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a1428;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    perspective: 1000px;
+    background: linear-gradient(135deg, #0a1428 0%, #1a2540 100%);
+}
+
+@keyframes flipIn {
+    from {
+        opacity: 0;
+        transform: rotateY(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+@keyframes flipOut {
+    from {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: rotateY(90deg);
+    }
+}
+
+.painel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #1a2540;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5), 0 0 30px rgba(16, 185, 129, 0.2);
+    animation: flipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-style: preserve-3d;
+    border: 2px solid rgba(16, 185, 129, 0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #10b981;
+    margin: 0 0 10px 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+.subtitle {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.botoes-switch {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.btn-toggle {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid #10b981;
+    background-color: transparent;
+    color: #10b981;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    letter-spacing: 0.5px;
+}
+
+.btn-toggle:hover {
+    background-color: #10b981;
+    color: #0a1428;
+    transform: scale(1.05);
+}
+
+.btn-toggle.ativo {
+    background-color: #10b981;
+    color: #0a1428;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.flights-section {
+    display: none;
+}
+
+.flights-section.ativo {
+    display: block;
+    animation: flipIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+th, td {
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 1px solid #30363d;
+}
+
+th {
+    background-color: #0f2344;
+    color: #10b981;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #10b981;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease, transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-style: preserve-3d;
+}
+
+tbody tr:hover {
+    background-color: #30363d;
+    transform: rotateY(5deg) rotateX(-2deg);
+}
+
+.estado-horario {
+    color: #3fb950;
+    font-weight: 600;
+}
+
+.estado-embarque-imediato {
+    color: #10b981;
+    font-weight: 600;
+    animation: pulse 0.8s ease-in-out infinite;
+}
+
+.estado-atraso {
+    color: #f85149;
+    font-weight: 600;
+}
+
+.estado-ultima-chamada {
+    color: #d29922;
+    font-weight: 600;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.estado-cancelado {
+    color: #f85149;
+    font-weight: 600;
+    text-decoration: line-through;
+}
+
+.estado-chegou {
+    color: #3fb950;
+    font-weight: 600;
+    animation: pulse 0.6s ease-in-out infinite;
+}
+
+.estado-previsto {
+    color: #79c0ff;
+    font-weight: 600;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+td:nth-child(5) {
+    font-weight: 600;
+    color: #79c0ff;
+    background-color: rgba(88, 166, 255, 0.1);
+    border-radius: 4px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .painel-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    th, td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+}

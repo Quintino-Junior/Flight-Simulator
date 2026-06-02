@@ -1,19 +1,19 @@
 const voos_partidas = [
-    { hora: "14:30", destino: "Díli (DIL)", voo: "AZ501", companhia: "Alitalia", portao: "A1", estado: "Última chamada" },
+    { hora: "14:30", destino: "Díli (DIL)", voo: "AZ501", companhia: "Alitalia", portao: "A1", estado: "Check-in aberto" },
     { hora: "15:15", destino: "Honolulu (HNL)", voo: "TP502", companhia: "TAP Air Portugal", portao: "A2", estado: "Embarque imediato" },
     { hora: "16:00", destino: "Jacarta (CGK)", voo: "LH503", companhia: "Lufthansa", portao: "A3", estado: "Voo em Atraso" },
     { hora: "16:45", destino: "Reykjavík (KEF)", voo: "AF504", companhia: "Air France", portao: "A4", estado: "Última chamada" },
     { hora: "17:10", destino: "Berlim (BER)", voo: "BA605", companhia: "British Airways", portao: "B1", estado: "Embarque imediato" },
-    { hora: "17:45", destino: "Londres (LHR)", voo: "KL606", companhia: "KLM Royal Dutch", portao: "B2", estado: "Voo em Atraso" },
-    { hora: "18:20", destino: "Pequim (PEI)", voo: "SR607", companhia: "SWISS", portao: "B3", estado: "Última chamada" },
+    { hora: "17:45", destino: "Tokyo (HND)", voo: "KL606", companhia: "KLM Royal Dutch", portao: "B2", estado: "Check-in aberto" },
+    { hora: "18:20", destino: "Pequim (PEK)", voo: "SR607", companhia: "SWISS", portao: "B3", estado: "Última chamada" },
     { hora: "18:55", destino: "São Tomé (TPS)", voo: "IB608", companhia: "Iberia", portao: "B4", estado: "Embarque imediato" },
-    { hora: "19:30", destino: "Berna (ZRH)", voo: "VY609", companhia: "Vueling", portao: "B5", estado: "Voo em Atraso" },
+    { hora: "19:30", destino: "Berna (ZRH)", voo: "VY609", companhia: "Vueling", portao: "B5", estado: "Check-in aberto" },
     { hora: "20:00", destino: "Manila (MNL)", voo: "OS610", companhia: "Austrian Airlines", portao: "B6", estado: "Última chamada" },
     { hora: "20:45", destino: "Sarajevo (SJJ)", voo: "SK611", companhia: "SAS Scandinavian", portao: "B7", estado: "Embarque imediato" },
     { hora: "21:15", destino: "Oslo (OSL)", voo: "DY712", companhia: "Norwegian", portao: "C1", estado: "Voo em Atraso" },
     { hora: "21:50", destino: "Seul (ICN)", voo: "TP713", companhia: "TAP Air Portugal", portao: "C2", estado: "Última chamada" },
     { hora: "22:10", destino: "Brasília (BSB)", voo: "LH714", companhia: "Lufthansa", portao: "C3", estado: "Embarque imediato" },
-    { hora: "22:40", destino: "Madrid (MAD)", voo: "AF715", companhia: "Air France", portao: "C4", estado: "Voo em Atraso" }
+    { hora: "22:40", destino: "Madrid (MAD)", voo: "AF715", companhia: "Air France", portao: "C4", estado: "Check-in aberto" }
 ];
 
 const voos_chegadas = [
@@ -22,8 +22,8 @@ const voos_chegadas = [
     { hora: "14:20", origem: "Jacarta (CGK)", voo: "LH503", companhia: "Lufthansa", portao: "A3", estado: "Cancelado" },
     { hora: "14:55", origem: "Reykjavík (KEF)", voo: "AF504", companhia: "Air France", portao: "A4", estado: "Chegou" },
     { hora: "15:30", origem: "Berlim (BER)", voo: "BA605", companhia: "British Airways", portao: "B1", estado: "Previsto" },
-    { hora: "16:10", origem: "Londres (LHR)", voo: "KL606", companhia: "KLM Royal Dutch", portao: "B2", estado: "Chegou" },
-    { hora: "16:45", origem: "Pequim (PEI)", voo: "SR607", companhia: "SWISS", portao: "B3", estado: "Cancelado" },
+    { hora: "16:10", origem: "Tokyo (HND)", voo: "KL606", companhia: "KLM Royal Dutch", portao: "B2", estado: "Chegou" },
+    { hora: "16:45", origem: "Pequim (PEK)", voo: "SR607", companhia: "SWISS", portao: "B3", estado: "Cancelado" },
     { hora: "17:20", origem: "São Tomé (TPS)", voo: "IB608", companhia: "Iberia", portao: "B4", estado: "Previsto" },
     { hora: "17:55", origem: "Berna (ZRH)", voo: "VY609", companhia: "Vueling", portao: "B5", estado: "Chegou" },
     { hora: "18:30", origem: "Manila (MNL)", voo: "OS610", companhia: "Austrian Airlines", portao: "B6", estado: "Cancelado" },
@@ -40,6 +40,7 @@ let painelAtivo = "partidas";
 
 function obterClasseEstado(estado) {
     const estadoMapa = {
+        "Check-in aberto": "estado-checkin-aberto",
         "Embarque imediato": "estado-embarque-imediato",
         "Voo em Atraso": "estado-atraso",
         "Última chamada": "estado-ultima-chamada",
@@ -75,12 +76,16 @@ function atualizarEstadosReais() {
             voo.estado = "Partiu";
         } else if (diferencaAjustada < 0) {
             voo.estado = "Cancelado";
-        } else if (diferencaAjustada <= 15) {
+        } else if (diferencaAjustada <= 5) {
+            voo.estado = "Última chamada";
+        }else if (diferencaAjustada <= 15) {
             voo.estado = "Embarque imediato";
-        } else if (voo.atrasoMinutos) {
+        } else if (diferencaAjustada <= 30) {
+            voo.estado = "Confirmado";
+        }else if (voo.atrasoMinutos) {
             voo.estado = "Voo em Atraso";
         } else {
-            voo.estado = "Última chamada";
+            voo.estado = "Check-in aberto";
         }
     });
     
